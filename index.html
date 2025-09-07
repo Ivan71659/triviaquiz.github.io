@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+  <html>
+  
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
+    <title>Trivia</title>
+    
+    <style>
+      body {
+        background-color: #e3ccca;
+        font-weight: 400;
+        font-style: normal;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+  
+      .questions {
+        visibility: hidden;
+      }
+    </style>
+  </head>
+  
+  <body>
+    <h1>Trivia</h1>
+    
+    <form class = "quiz" onsubmit="pickFunction(event)">
+      <label> What quiz do you want to do?</label>
+      <br>
+      <br>
+      <input type = "radio" name = "option"> Geography
+      <input type = "radio" name = "option"> History
+      <input type = "radio" name = "option"> Video Games
+      <br>
+      <br>
+      <button>Confirm</button>
+    </form>
+  
+    <form class = "questions">
+      <label id = "q1"></label>
+      <button type = "button" onclick = "checkAnswer (0, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (0,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q2"></label>
+      <button type = "button" onclick = "checkAnswer (1, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (1,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q3"></label>
+      <button type = "button" onclick = "checkAnswer (2, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (2,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q4"></label>
+      <button type = "button" onclick = "checkAnswer (3, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (3,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q5"></label>
+      <button type = "button" onclick = "checkAnswer (4, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (4,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q6"></label>
+      <button type = "button" onclick = "checkAnswer (5, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (5,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q7"></label>
+      <button type = "button" onclick = "checkAnswer (6, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (6,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q8"></label>
+      <button type = "button" onclick = "checkAnswer (7, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (7,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q9"></label>
+      <button type = "button" onclick = "checkAnswer (8, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (8,false)">FALSE</button>
+      <br><br>
+      
+      <label id = "q10"></label>
+      <button type = "button" onclick = "checkAnswer (9, true)">TRUE</button>  
+      <button type = "button" onclick = "checkAnswer (9,false)">FALSE</button>
+      <br><br>
+    </form>
+  
+    <script>
+      var answers = [];
+      
+      function pickFunction (event) {
+        event.preventDefault();
+        
+        document.getElementsByClassName ("quiz") [0].style.display = "none";
+        var option = document.getElementsByName("option");
+        
+        for(var i = 0; i < option.length; i++){
+          if (option [i].checked) {
+            if(i == 0){
+              getQuestions1();
+            }
+            else if(i == 1){
+              getQuestions2();
+            }
+            else if(i == 2){
+              getQuestions3();
+            }
+  
+            document.getElementsByClassName ("questions") [0].style.display = "block";
+            break;
+          }
+        }
+      }
+  
+      async function getQuestions1 () {	        
+        var link = `https://opentdb.com/api.php?amount=10&category=22&difficulty=medium&type=boolean`;
+        var response = await fetch (link);
+        var data = await response.json ();
+  
+        getAllQuestions (data);
+      }
+  
+      async function getQuestions2 () {	        
+        var link = `https://opentdb.com/api.php?amount=10&category=23&difficulty=easy&type=boolean`;
+        var response = await fetch (link);
+        var data = await response.json ();
+  
+        getAllQuestions (data);
+      }
+  
+      async function getQuestions3 () {	        
+        var link = `https://opentdb.com/api.php?amount=10&category=15&difficulty=medium&type=boolean`;
+        var response = await fetch (link);
+        var data = await response.json ();
+  
+        getAllQuestions (data);
+      }
+  
+      function getAllQuestions (data) {
+        var questions = data.results;
+  
+        var q1 = questions[0].question; 
+        var a1 = questions[0].correct_answer;
+  
+        var q2 = questions[1].question;
+        var a2 = questions[1].correct_answer;
+  
+        var q3 = questions[2].question;
+        var a3 = questions[2].correct_answer;
+  
+        var q4 = questions[3].question;
+        var a4 = questions[3].correct_answer;
+  
+        var q5 = questions[4].question;
+        var a5 = questions[4].correct_answer;
+  
+        var q6 = questions[5].question;
+        var a6 = questions[5].correct_answer;
+  
+        var q7 = questions[6].question;
+        var a7 = questions[6].correct_answer;
+  
+        var q8 = questions[7].question;
+        var a8 = questions[7].correct_answer;
+  
+        var q9 = questions[8].question;
+        var a9 = questions[8].correct_answer;
+  
+        var q10 = questions[9].question;
+        var a10 = questions[9].correct_answer;
+  
+        document.getElementsByClassName("questions")[0].style.visibility = "visible";
+  
+        document.getElementById ("q1").innerHTML = q1;
+        document.getElementById ("q2").innerHTML = q2;
+        document.getElementById ("q3").innerHTML = q3;
+        document.getElementById ("q4").innerHTML = q4;
+        document.getElementById ("q5").innerHTML = q5;
+        document.getElementById ("q6").innerHTML = q6;
+        document.getElementById ("q7").innerHTML = q7;
+        document.getElementById ("q8").innerHTML = q8;
+        document.getElementById ("q9").innerHTML = q9;
+        document.getElementById ("q10").innerHTML = q10;
+        
+        answers.push (a1);
+        answers.push (a2);
+        answers.push (a3);
+        answers.push (a4);
+        answers.push (a5);
+        answers.push (a6);
+        answers.push (a7);
+        answers.push (a8);
+        answers.push (a9);
+        answers.push (a10);
+      }
+  
+      function checkAnswer (index, guess) {
+        var correct = answers [index] == "True";
+        
+        if (correct == guess){
+          alert ("✅Correct✅");
+        }
+        else {
+          alert ("❌Incorrect❌");
+        }
+      }
+    </script>
+  </body>
+  </html>
+  
